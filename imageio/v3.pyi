@@ -23,6 +23,22 @@ def imiter(
     format_hint: str = None,
     **kwargs,
 ) -> Iterator[np.ndarray]: ...
+def imtrim(
+    uri: ImageResource,
+    out_uri: Optional[ImageResource] = None,
+    start_time: Optional[float] = None,
+    end_time: Optional[float] = None,
+    *,
+    start: Optional[float] = None,
+    end: Optional[float] = None,
+    stop: Optional[float] = None,
+    output: Optional[ImageResource] = None,
+    plugin: str = None,
+    extension: str = None,
+    **kwargs,
+) -> Optional[bytes]: ...
+def imclip(*args, **kwargs) -> Optional[bytes]: ...
+trim_animation = imtrim
 @overload
 def imwrite(
     uri: Literal["<bytes>"],

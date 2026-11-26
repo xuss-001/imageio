@@ -33,6 +33,30 @@ If the image is a GIF:
     # ndarray with (num_frames, height, width, channel)
     print(frames.shape)  # (36, 150, 200, 3)   
 
+Trim an animation by playback time
+----------------------------------
+
+GIF and APNG clips can be exported by specifying start and end times in
+seconds. The clip is written as a standalone APNG with composited RGBA frames,
+so transparent backgrounds and partial frame updates from the source animation
+are preserved.
+
+.. code-block:: python
+
+    import imageio.v3 as iio
+
+    iio.imtrim(
+        "source.gif",
+        "clip.apng",
+        start_time=0.25,
+        end_time=1.75,
+    )
+
+If a boundary falls inside a frame, that frame is shortened to the requested
+time instead of being removed entirely. ``iio.imtrim`` also returns APNG bytes
+when the destination is ``"<bytes>"`` or omitted. See
+``examples/trim_animation.py`` for a runnable side-by-side comparison.
+
 Read from fancy sources
 -----------------------
 

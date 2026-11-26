@@ -24,6 +24,7 @@ API Overview
     imageio.v3.imread
     imageio.v3.imwrite
     imageio.v3.imiter
+    imageio.v3.imtrim
     imageio.v3.improps
     imageio.v3.immeta
     imageio.v3.imopen

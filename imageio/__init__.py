@@ -64,6 +64,9 @@ from .v3 import (
     # imread,  # Will take over once v3 is released
     # imwrite, # Will take over once v3 is released
     imiter,
+    imtrim,
+    imclip,
+    trim_animation,
 )
 
 
@@ -110,6 +113,9 @@ __all__ = [
     "imread",
     "imwrite",
     "imiter",
+    "imtrim",
+    "imclip",
+    "trim_animation",
     # v2 API
     "mimread",
     "volread",
